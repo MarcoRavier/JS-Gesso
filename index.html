@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Gesso | Revestimentos e Drywall</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Arquivo de Estilos Separado -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Configuração do Tailwind (Cores Personalizadas para combinar com o Logo) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              // Paleta Teal inspirada no logo JS
+              brand: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                500: '#14b8a6',
+                600: '#0d9488',
+                700: '#0f766e',
+                900: '#134e4a',
+              },
+              // Dourado para detalhes (opcional)
+              gold: {
+                500: '#d4af37', 
+              }
+            }
+          },
+        },
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <!-- CABEÇALHO -->
+    <header class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm" id="main-header">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <!-- Logo e Nome da Empresa -->
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- LOGO: Coloque seu arquivo logo.png na pasta img/ ou na raiz -->
+                <img src="/img/logo novo.png" alt="Logo JS Gesso" class="h-20 w-auto object-contain transition transform group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('text-logo').classList.remove('hidden')">
+                
+                <!-- Texto (aparece junto com o logo agora, conforme pedido) -->
+                <div id="text-logo" class="flex flex-col justify-center">
+                    <span class="text-3xl font-extrabold tracking-tighter text-slate-800 leading-none">
+                        <span class="text-brand-600">JS</span>Gesso
+                    </span>
+                    <span class="text-[0.65rem] uppercase tracking-widest text-slate-500 font-semibold">Revestimentos</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#hero" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Início</a>
+                <a href="#servicos" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Serviços</a>
+                <a href="#portfolio" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Portfólio</a>
+                <button onclick="abrirWhatsapp()" class="bg-brand-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-brand-700 transition transform hover:scale-105 shadow-md flex items-center gap-2">
+                    <!-- Ícone Oficial WhatsApp -->
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    <span>Fale Conosco</span>
+                </button>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <button class="md:hidden text-slate-600 focus:outline-none" id="mobile-menu-btn">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="flex flex-col px-4 py-4 space-y-3">
+                <a href="#hero" class="text-slate-600 hover:text-brand-600 font-medium">Início</a>
+                <a href="#servicos" class="text-slate-600 hover:text-brand-600 font-medium">Serviços</a>
+                <a href="#portfolio" class="text-slate-600 hover:text-brand-600 font-medium">Portfólio</a>
+                <button onclick="abrirWhatsapp()" class="w-full bg-green-500 text-white py-3 rounded-lg font-bold mt-2 flex items-center justify-center gap-2">
+                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Pedir Orçamento no WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="pt-20">
+        <section id="hero" class="relative py-20 lg:py-32 bg-slate-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left z-10">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-brand-100 text-brand-700 font-semibold text-sm mb-6">
+                        Revestimentos Premium em Gesso
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                        Transformando Ambientes com <span class="text-brand-600">Perfeição</span>.
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        A <b>JS Gesso</b> é especialista em drywall, forros acústicos e sancas decorativas. Qualidade, limpeza e prazo garantidos para seu projeto.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="abrirWhatsapp()" class="bg-green-500 hover:bg-green-600 text-white text-lg font-bold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            Solicite um Orçamento
+                        </button>
+                        <a href="#portfolio" class="px-8 py-4 rounded-xl border-2 border-slate-200 text-slate-700 font-semibold hover:border-brand-600 hover:text-brand-600 transition bg-white text-center">
+                            Ver Portfólio
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <img src="/img/estampa.jpg" 
+                         alt="Ambiente decorado com Gesso" 
+                         class="rounded-2xl shadow-2xl w-full object-cover h-[400px] lg:h-[500px]"
+                         onerror="this.src='https://placehold.co/1000x800/e2e8f0/1e293b?text=Sua+Foto+Hero+(img/hero.jpg)'">
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Nossos Serviços</h2>
+                <p class="text-lg text-slate-600 mb-12 max-w-3xl mx-auto">
+                    Soluções completas para interiores modernos e eficientes com o padrão JS Gesso.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 5h6m-6 0v2m0 4h.01M9 10h.01M9 15h.01M15 15h.01M15 10h.01"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Paredes Drywall</h3>
+                        <p class="text-slate-600">Rapidez na execução, isolamento termoacústico superior e liberdade de design para seu ambiente.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Forros e Sancas</h3>
+                        <p class="text-slate-600">Design moderno com iluminação embutida. Sancas abertas, fechadas e ilhas flutuantes.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Isolamento Acústico</h3>
+                        <p class="text-slate-600">Soluções profissionais para reduzir ruídos entre cômodos ou apartamentos com eficiência.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFÓLIO -->
+        <section id="portfolio" class="py-20 bg-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Galeria de Trabalhos</h2>
+                    <p class="text-lg text-slate-600">Confira alguns dos nossos projetos recentes.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                    
+                    <!-- Item 1 -->
+                    <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 1: img/projeto-1.jpg -->
+                        <img src="/img/parede 3d.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Sala de Estar"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+1+(img/projeto-1.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Sala de Estar</h3>
+                            <p class="text-gray-200">Sanca Iluminada</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 2: img/projeto-2.jpg -->
+                        <img src="/img/teto com led 2.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Quarto"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+2+(img/projeto-2.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Quarto</h3>
+                            <p class="text-gray-200">Forro Tabicado</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 3: img/projeto-3.jpg -->
+                        <img src="/img/gesso-acartonado-divisórias.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Escritório"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+3+(img/projeto-3.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Escritório</h3>
+                            <p class="text-gray-200">Parede Drywall</p>
+                        </div>
+                    </div>
+
+                     <!-- Item 4 -->
+                     <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 4: img/projeto-4.jpg -->
+                        <img src="/img/cozinha 3d.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Cozinha"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+4+(img/projeto-4.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Cozinha</h3>
+                            <p class="text-gray-200">Placas 3d</p>
+                        </div>
+                    </div>
+
+                     <!-- Item 5 -->
+                     <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 5: img/projeto-5.jpg -->
+                        <img src="/img/parede drywall.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Parede Drywall"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+5+(img/projeto-5.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Parede Drywall</h3>
+                            <p class="text-gray-200">Gesso acartonado</p>
+                        </div>
+                    </div>
+
+                     <!-- Item 6 -->
+                     <div class="group relative rounded-xl overflow-hidden cursor-pointer h-72 shadow-lg portfolio-item" onclick="abrirImagem(this)">
+                        <!-- FOTO 6: img/projeto-6.jpg -->
+                        <img src="/img/placa gesso 3d.jpg" 
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-110" 
+                             alt="Placas"
+                             onerror="this.src='https://placehold.co/800x600/cbd5e1/334155?text=Sua+Foto+6+(img/projeto-6.jpg)'">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col p-4">
+                            <h3 class="text-white text-xl font-bold">Placas de Gesso 3D</h3>
+                            <p class="text-gray-200">Placa 3D</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO / CTA -->
+        <section class="bg-brand-600 py-20">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Pronto para iniciar seu projeto?
+                </h2>
+                <p class="text-brand-50 text-lg mb-10">
+                    Solicite um orçamento sem compromisso agora mesmo pelo WhatsApp. Respondemos em poucos minutos!
+                </p>
+                <button onclick="abrirWhatsapp()" class="bg-white text-brand-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg inline-flex items-center gap-2">
+                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Falar no WhatsApp
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-900 text-slate-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                 <!-- Logo Pequeno no Rodapé -->
+                 <img src="logo.png" alt="Logo JS Gesso" class="h-10 w-auto opacity-80" onerror="this.style.display='none'">
+                 <div class="text-left">
+                    <h3 class="text-xl font-bold text-white leading-none"><span class="text-brand-500">JS</span>Gesso</h3>
+                    <p class="text-xs text-slate-500 mt-1">Revestimentos e Drywall</p>
+                 </div>
+            </div>
+            <div class="text-center md:text-right">
+                <p>&copy; <span id="anoAtual"></span> JS Revestimentos em Gesso. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <button onclick="abrirWhatsapp()" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110 group flex items-center justify-center">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </button>
+
+    <!-- LIGHTBOX (MODAL DE IMAGEM) -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black/90 hidden items-center justify-center p-4 backdrop-blur-sm" onclick="fecharImagem()">
+        
+        <!-- Botão Fechar FIXO no canto da tela -->
+        <button onclick="fecharImagem()" class="fixed top-5 right-5 z-[70] text-white bg-black/50 hover:bg-black/70 p-2 rounded-full transition cursor-pointer">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" class="w-full max-h-[85vh] object-contain rounded-lg shadow-2xl bg-white" alt="Ampliado">
+            <div class="bg-white p-4 rounded-b-lg mt-[-5px]">
+                <h3 id="lightbox-title" class="text-xl font-bold text-slate-900"></h3>
+                <p id="lightbox-desc" class="text-slate-600"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script separado -->
+    <script src="script.js"></script>
+</body>
+</html>
